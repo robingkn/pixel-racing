@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Racing</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <div class="hud">
+            <div class="hud-left">
+                <div class="score-display">
+                    <span class="label">SCORE</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="combo-display">
+                    <span class="label">COMBO</span>
+                    <span id="combo">x1</span>
+                </div>
+            </div>
+            
+            <div class="hud-center">
+                <div class="speedometer">
+                    <div class="speed-circle">
+                        <span id="speed">0</span>
+                        <span class="unit">KM/H</span>
+                    </div>
+                    <div class="nitro-bar">
+                        <div class="nitro-fill" id="nitroFill"></div>
+                        <span class="nitro-label">NITRO</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hud-right">
+                <div class="high-score-display">
+                    <span class="label">BEST</span>
+                    <span id="high-score">0</span>
+                </div>
+                <div class="distance-display">
+                    <span class="label">DISTANCE</span>
+                    <span id="distance">0m</span>
+                </div>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas" width="400" height="600"></canvas>
+        
+        <div class="controls-hud">
+            <div class="control-key">
+                <kbd>←</kbd><kbd>→</kbd> STEER
+            </div>
+            <div class="control-key">
+                <kbd>↑</kbd> ACCEL
+            </div>
+            <div class="control-key">
+                <kbd>↓</kbd> BRAKE
+            </div>
+            <div class="control-key special">
+                <kbd>SPACE</kbd> NITRO
+            </div>
+        </div>
+        
+        <div class="game-over" id="gameOver" style="display: none;">
+            <h2>GAME OVER</h2>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Final Score</span>
+                    <span class="stat-value" id="finalScore">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Distance</span>
+                    <span class="stat-value" id="finalDistance">0m</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Max Speed</span>
+                    <span class="stat-value" id="maxSpeed">0 km/h</span>
+                </div>
+            </div>
+            <button id="restartBtn">PLAY AGAIN</button>
+        </div>
+        
+        <div class="start-screen" id="startScreen">
+            <div class="game-logo">
+                <h1>PIXEL</h1>
+                <h2>RACING</h2>
+            </div>
+            <div class="game-tagline">RETRO ARCADE RACING</div>
+            <div class="features">
+                <div class="feature">🏁 PIXEL CARS</div>
+                <div class="feature">⚡ NITRO BOOST</div>
+                <div class="feature">🏆 HIGH SCORES</div>
+            </div>
+            <button id="startBtn">START GAME</button>
+        </div>
+        
+        <div class="achievements" id="achievements"></div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
