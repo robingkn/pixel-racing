@@ -2,13 +2,34 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pixel Racing</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Pixel Racing - Retro Arcade Game</title>
+    <meta name="description" content="A retro-style 2D car racing game with pixel art aesthetics">
+    <meta name="theme-color" content="#0a0a1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Pixel Racing">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16x16.png">
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="game-container">
+        <div class="mobile-controls">
+            <div class="mobile-controls-left">
+                <button class="mobile-btn" id="leftBtn">←</button>
+                <button class="mobile-btn" id="rightBtn">→</button>
+            </div>
+            <div class="mobile-controls-right">
+                <button class="mobile-btn" id="accelBtn">↑</button>
+                <button class="mobile-btn" id="brakeBtn">↓</button>
+                <button class="mobile-btn special" id="nitroBtn">⚡</button>
+            </div>
+        </div>
+        
         <div class="hud">
             <div class="hud-left">
                 <div class="score-display">
@@ -48,7 +69,7 @@
         
         <canvas id="gameCanvas" width="400" height="600"></canvas>
         
-        <div class="controls-hud">
+        <div class="controls-hud desktop-only">
             <div class="control-key">
                 <kbd>←</kbd><kbd>→</kbd> STEER
             </div>
@@ -92,13 +113,64 @@
                 <div class="feature">🏁 PIXEL CARS</div>
                 <div class="feature">⚡ NITRO BOOST</div>
                 <div class="feature">🏆 HIGH SCORES</div>
+                <div class="feature">📱 MOBILE READY</div>
             </div>
             <button id="startBtn">START GAME</button>
+            <button id="installBtn" class="install-btn" style="display: none;">INSTALL APP</button>
         </div>
         
         <div class="achievements" id="achievements"></div>
+        
+        <div class="install-prompt" id="installPrompt" style="display: none;">
+            <div class="install-content">
+                <h3>📱 Install Pixel Racing</h3>
+                <p>Add to home screen for offline play!</p>
+                <div class="install-buttons">
+                    <button id="installConfirm">INSTALL</button>
+                    <button id="installCancel">LATER</button>
+                </div>
+            </div>
+        </div>
     </div>
     
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(registration => console.log('SW registered'))
+                .catch(error => console.log('SW registration failed'));
+        }
+        
+        let deferredPrompt;
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installBtn').style.display = 'block';
+            document.getElementById('installPrompt').style.display = 'flex';
+        });
+        
+        document.getElementById('installBtn').addEventListener('click', (e) => {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((choiceResult) => {
+                if (choiceResult.outcome === 'accepted') {
+                    console.log('User accepted the install prompt');
+                }
+                deferredPrompt = null;
+            });
+        });
+        
+        document.getElementById('installConfirm').addEventListener('click', (e) => {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((choiceResult) => {
+                document.getElementById('installPrompt').style.display = 'none';
+                deferredPrompt = null;
+            });
+        });
+        
+        document.getElementById('installCancel').addEventListener('click', (e) => {
+            document.getElementById('installPrompt').style.display = 'none';
+        });
+    </script>
     <script src="game.js"></script>
 </body>
 </html>

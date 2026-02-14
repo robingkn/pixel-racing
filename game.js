@@ -95,6 +95,7 @@ class PixelRacing {
     }
     
     setupEventListeners() {
+        // Keyboard controls
         document.addEventListener('keydown', (e) => {
             this.keys[e.key] = true;
             if (e.key === ' ') e.preventDefault();
@@ -107,6 +108,10 @@ class PixelRacing {
             }
         });
         
+        // Mobile controls
+        this.setupMobileControls();
+        
+        // Game controls
         document.getElementById('startBtn').addEventListener('click', () => {
             this.startGame();
         });
@@ -114,6 +119,48 @@ class PixelRacing {
         document.getElementById('restartBtn').addEventListener('click', () => {
             this.restartGame();
         });
+    }
+    
+    setupMobileControls() {
+        const leftBtn = document.getElementById('leftBtn');
+        const rightBtn = document.getElementById('rightBtn');
+        const accelBtn = document.getElementById('accelBtn');
+        const brakeBtn = document.getElementById('brakeBtn');
+        const nitroBtn = document.getElementById('nitroBtn');
+        
+        // Touch events
+        const addTouchListeners = (btn, key, isNitro = false) => {
+            btn.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                this.keys[key] = true;
+                if (isNitro) this.nitro.active = true;
+            });
+            
+            btn.addEventListener('touchend', (e) => {
+                e.preventDefault();
+                this.keys[key] = false;
+                if (isNitro) this.nitro.active = false;
+            });
+            
+            btn.addEventListener('mousedown', (e) => {
+                this.keys[key] = true;
+                if (isNitro) this.nitro.active = true;
+            });
+            
+            btn.addEventListener('mouseup', (e) => {
+                this.keys[key] = false;
+                if (isNitro) this.nitro.active = false;
+            });
+            
+            // Prevent context menu on long press
+            btn.addEventListener('contextmenu', (e) => e.preventDefault());
+        };
+        
+        addTouchListeners(leftBtn, 'ArrowLeft');
+        addTouchListeners(rightBtn, 'ArrowRight');
+        addTouchListeners(accelBtn, 'ArrowUp');
+        addTouchListeners(brakeBtn, 'ArrowDown');
+        addTouchListeners(nitroBtn, ' ', true);
     }
     
     createRoadLines() {
