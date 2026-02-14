@@ -1,10 +1,10 @@
 const CACHE_NAME = 'pixel-racing-v1';
 const urlsToCache = [
-  '/',
-  '/index.html',
-  '/style.css',
-  '/game.js',
-  '/manifest.json',
+  '/pixel-racing/',
+  '/pixel-racing/index.html',
+  '/pixel-racing/style.css',
+  '/pixel-racing/game.js',
+  '/pixel-racing/manifest.json',
   'https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap'
 ];
 
